@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gegužės 2026 — Portfelio analizė</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #22c55e;
+    --green-bg: #052e16;
+    --green-soft: #166534;
+    --red: #ef4444;
+    --red-bg: #450a0a;
+    --red-soft: #991b1b;
+    --gold: #f59e0b;
+    --gold-bg: #451a03;
+    --blue: #3b82f6;
+    --blue-bg: #172554;
+    --bg: #0a0a0a;
+    --card: #141414;
+    --card-border: #262626;
+    --text: #fafafa;
+    --text-muted: #a3a3a3;
+    --text-dim: #525252;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 0;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(180deg, #0a0a0a 0%, #141414 100%);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .hero .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+  }
+  .hero .subtitle {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .value {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .hero-stat .desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .gold { color: var(--gold); }
+  .blue { color: var(--blue); }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+  section:last-child { border-bottom: none; }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+  h2 .num {
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-right: 8px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    color: var(--text-muted);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card.green-accent { border-left: 3px solid var(--green); }
+  .card.red-accent { border-left: 3px solid var(--red); }
+  .card.gold-accent { border-left: 3px solid var(--gold); }
+  .card.blue-accent { border-left: 3px solid var(--blue); }
+
+  .big-number {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .hero-stats { gap: 24px; }
+    .hero-stat .value { font-size: 28px; }
+    .big-number { font-size: 32px; }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #1a1a1a;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  tr:hover td { background: #1a1a1a; }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: #1a1a1a;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: width 1s ease;
+  }
+  .bar-fill.g { background: linear-gradient(90deg, var(--green-soft), var(--green)); }
+  .bar-fill.r { background: linear-gradient(90deg, var(--red-soft), var(--red)); }
+  .bar-fill.b { background: linear-gradient(90deg, var(--blue-bg), var(--blue)); }
+  .bar-fill.y { background: linear-gradient(90deg, var(--gold-bg), var(--gold)); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .tag.win { background: var(--green-bg); color: var(--green); }
+  .tag.loss { background: var(--red-bg); color: var(--red); }
+  .tag.assign { background: var(--gold-bg); color: var(--gold); }
+  .tag.roll { background: var(--blue-bg); color: var(--blue); }
+  .tag.long { background: #1e1b4b; color: #818cf8; }
+
+  .divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 24px 0;
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .flow-step {
+    background: #1a1a1a;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    flex: 1;
+    min-width: 140px;
+  }
+  .flow-arrow {
+    color: var(--text-dim);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 15px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row.total {
+    border-top: 2px solid var(--card-border);
+    border-bottom: none;
+    padding-top: 14px;
+    margin-top: 4px;
+    font-weight: 800;
+    font-size: 18px;
+  }
+
+  .lesson-box {
+    background: linear-gradient(135deg, var(--red-bg), #1a0a0a);
+    border: 1px solid #7f1d1d;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+  }
+  .lesson-box .big-number { color: var(--red); margin-bottom: 16px; }
+  .lesson-box p { color: #fca5a5; font-size: 15px; max-width: 500px; margin: 0 auto; }
+
+  .footer {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" style="padding-bottom:48px;">
+  <div class="label">Asmeninis portfelis</div>
+  <h1>Gegužė 2026</h1>
+  <div class="subtitle">Opcionų ir akcijų sandorių analizė</div>
+
+  <div class="hero-stats" style="margin-bottom:12px;">
+    <div class="hero-stat">
+      <div class="value green">+$2,783</div>
+      <div class="desc">Net realizuotas pelnas</div>
+    </div>
+    <div class="hero-stat">
+      <div class="value" style="color:#fff">92%</div>
+      <div class="desc">Win rate (57/62)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="value gold">$12,598</div>
+      <div class="desc">Naujų premijų atidaryta</div>
+    </div>
+  </div>
+
+  <div style="display:flex; justify-content:center; gap:48px; flex-wrap:wrap; margin-bottom:36px;">
+    <div style="text-align:center;">
+      <div style="font-size:28px; font-weight:800; color:#f59e0b;">$40,274</div>
+      <div style="font-size:12px; color:#525252; margin-top:2px;">Nupirkta pozicijų</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:28px; font-weight:800; color:#f59e0b;">$25,200</div>
+      <div style="font-size:12px; color:#525252; margin-top:2px;">Iš jų per assignment</div>
+    </div>
+  </div>
+
+  <div style="max-width:720px; margin:0 auto; text-align:left;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+      <div style="background:#0f1f0f; border:1px solid #1a3a1a; border-radius:10px; padding:20px;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#4ade80; margin-bottom:12px;">Pelnas</div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #1a2a1a;">
+          <span style="color:#a3a3a3;">Premijų pelnas (42 poz.)</span>
+          <span style="color:#22c55e; font-weight:700;">+$7,895</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #1a2a1a;">
+          <span style="color:#a3a3a3;">Assignment premijos (7)</span>
+          <span style="color:#22c55e; font-weight:700;">+$1,408</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #1a2a1a;">
+          <span style="color:#a3a3a3;">Long opcijos (3)</span>
+          <span style="color:#22c55e; font-weight:700;">+$2,166</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px;">
+          <span style="color:#a3a3a3;">Akcijų pardavimai (5)</span>
+          <span style="color:#22c55e; font-weight:700;">+$4,889</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0 0; margin-top:8px; border-top:2px solid #22c55e; font-weight:800; font-size:16px;">
+          <span>Viso pelnas</span>
+          <span style="color:#22c55e;">+$14,949</span>
+        </div>
+      </div>
+
+      <div style="background:#1f0f0f; border:1px solid #3a1a1a; border-radius:10px; padding:20px;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#f87171; margin-bottom:12px;">Nuostoliai</div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #2a1a1a;">
+          <span style="color:#a3a3a3;">MU 620C (naked call)</span>
+          <span style="color:#ef4444; font-weight:700;">-$7,953</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #2a1a1a;">
+          <span style="color:#a3a3a3;">DUOL 140P</span>
+          <span style="color:#ef4444; font-weight:700;">-$1,661</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #2a1a1a;">
+          <span style="color:#a3a3a3;">AMZN 280C (roll)</span>
+          <span style="color:#ef4444; font-weight:700;">-$1,422</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px solid #2a1a1a;">
+          <span style="color:#a3a3a3;">PYPL 55P/55C (roll)</span>
+          <span style="color:#ef4444; font-weight:700;">-$1,130</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0 0; margin-top:8px; border-top:2px solid #ef4444; font-weight:800; font-size:16px;">
+          <span>Viso nuostolis</span>
+          <span style="color:#ef4444;">-$12,165</span>
+        </div>
+        <div style="margin-top:12px; font-size:12px; color:#525252; text-align:center;">1 sandoris (MU) = 65% nuostolio</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<section>
+  <h2><span class="num">01</span> Bendras vaizdas</h2>
+  <div class="grid-2">
+    <div class="card green-accent">
+      <div class="big-number green">+$14,949</div>
+      <div style="color:var(--text-muted)">Pelno pusė</div>
+      <div style="margin-top:12px; font-size:14px;">
+        <div>Premijų pelnas: +$7,895 <span style="color:var(--text-dim)">(IBKR $7,793 + F24 $102)</span></div>
+        <div>Long opcijos: +$2,166</div>
+        <div>Akcijų pardavimai: +$4,889 <span style="color:var(--text-dim)">(IBKR $4,875 + F24 $13.59)</span></div>
+      </div>
+    </div>
+    <div class="card red-accent">
+      <div class="big-number red">-$12,165</div>
+      <div style="color:var(--text-muted)">Nuostolių pusė</div>
+      <div style="margin-top:12px; font-size:14px;">
+        <div>5 uždarytos short pozicijos</div>
+        <div>1 sandoris (MU 620C) = 65%</div>
+        <div>Akcijų nuostolis: $0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar-chart" style="margin-top:24px">
+    <div class="bar-row">
+      <div class="bar-label green">Pelnas</div>
+      <div class="bar-track"><div class="bar-fill g" style="width:100%">$14,949</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label red">Nuostolis</div>
+      <div class="bar-track"><div class="bar-fill r" style="width:81%">-$12,165</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color:var(--green); font-size:14px; font-weight:800">Net</div>
+      <div class="bar-track"><div class="bar-fill g" style="width:19%">+$2,784</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM INCOME -->
+<section>
+  <h2><span class="num">02</span> Premijų pelnas</h2>
+  <div class="card gold-accent">
+    <div class="big-number gold">+$7,895</div>
+    <div style="color:var(--text-muted); margin-bottom:16px;">Iš 49 pelningų opcionų sandorių (IBKR + F24)</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label" style="width:140px; font-size:11px;">Short uždarytos IBKR</div>
+        <div class="bar-track"><div class="bar-fill y" style="width:81%">$6,385 (39 poz.)</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:140px; font-size:11px;">Put assign premijos</div>
+        <div class="bar-track"><div class="bar-fill y" style="width:15%">$1,181</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:140px; font-size:11px;">Call assign premijos</div>
+        <div class="bar-track"><div class="bar-fill y" style="width:3%">$226</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:140px; font-size:11px;">Short uždarytos F24</div>
+        <div class="bar-track"><div class="bar-fill y" style="width:2%">$102 (3 poz.)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Top premijų sandoriai</h3>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Pozicija</th><th>Tipas</th><th style="text-align:right">Pelnas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>MU 17JUL26 400P</td><td><span class="tag win">CSP</span></td><td class="num green">+$573</td></tr>
+        <tr><td>SOFI 01MAY26 19P ×5</td><td><span class="tag assign">ASSIGN</span></td><td class="num green">+$537</td></tr>
+        <tr><td>MU 18JUN26 360P</td><td><span class="tag win">CSP</span></td><td class="num green">+$463</td></tr>
+        <tr><td>HOOD 29MAY26 80P</td><td><span class="tag win">CSP</span></td><td class="num green">+$416</td></tr>
+        <tr><td>IREN 12JUN26 46P</td><td><span class="tag win">CSP</span></td><td class="num green">+$350</td></tr>
+        <tr><td>NOW 18DEC26 65P</td><td><span class="tag win">CSP</span></td><td class="num green">+$320</td></tr>
+        <tr><td>DUOL 18JUN26 140C</td><td><span class="tag win">CC</span></td><td class="num green">+$269</td></tr>
+        <tr><td>CRWV 22MAY26 90P</td><td><span class="tag win">CSP</span></td><td class="num green">+$268</td></tr>
+        <tr><td>FIG 18JUN26 17.5P</td><td><span class="tag win">CSP</span></td><td class="num green">+$231</td></tr>
+        <tr><td>FIG 08MAY26 19P</td><td><span class="tag win">CSP</span></td><td class="num green">+$216</td></tr>
+        <tr style="color:var(--text-muted)"><td colspan="3" style="font-size:11px; letter-spacing:1px; text-transform:uppercase; padding-top:16px;">Freedom24</td></tr>
+        <tr><td>GTN 17JUL26 7.5C ×2</td><td><span class="tag win">CC</span> <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td class="num green">+$42</td></tr>
+        <tr><td>CLSK 22MAY26 15C</td><td><span class="tag win">CC</span> <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td class="num green">+$38</td></tr>
+        <tr><td>LAES 18JUN26 6C</td><td><span class="tag win">CC</span> <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td class="num green">+$22</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- DIRECTIONAL -->
+<section>
+  <h2><span class="num">03</span> Krypties pelnas</h2>
+  <div class="card blue-accent">
+    <div class="big-number blue">+$7,054</div>
+    <div style="color:var(--text-muted); margin-bottom:16px;">Akcijų pardavimai + long opcijos (IBKR + F24)</div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3>Akcijų pardavimai</h3>
+      <div class="card">
+        <table>
+          <thead><tr><th>Akcija</th><th>Sandoris</th><th style="text-align:right">P/L</th></tr></thead>
+          <tbody>
+            <tr><td>AMD</td><td>Pardaviau 10 vnt @ $420.50</td><td class="num green">+$2,823</td></tr>
+            <tr><td>INTC</td><td>Pardaviau 20 vnt @ $98.55</td><td class="num green">+$1,331</td></tr>
+            <tr><td>ZETA</td><td>Call assign → 100 vnt @ $19.50</td><td class="num green">+$370</td></tr>
+            <tr><td>TSLL</td><td>Call assign → 200 vnt @ $12.00</td><td class="num green">+$350</td></tr>
+            <tr><td>MAIN <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td>Pardaviau 37 vnt @ $49.26</td><td class="num green">+$13.59</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Long opcijos</h3>
+      <div class="card">
+        <table>
+          <thead><tr><th>Pozicija</th><th style="text-align:right">P/L</th></tr></thead>
+          <tbody>
+            <tr><td>AMZN 18SEP26 230C <span class="tag long">LONG</span></td><td class="num green">+$1,544</td></tr>
+            <tr><td>NOW 18JUN26 100C <span class="tag long">LONG</span></td><td class="num green">+$445</td></tr>
+            <tr><td>NFLX 18JUN26 92C <span class="tag long">LONG</span></td><td class="num green">+$177</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOSSES -->
+<section>
+  <h2><span class="num">04</span> Nuostoliai</h2>
+  <div class="card red-accent">
+    <div class="big-number red">-$12,165</div>
+    <div style="color:var(--text-muted); margin-bottom:16px;">5 sandoriai, 1 dominuoja</div>
+    <table>
+      <thead>
+        <tr><th>Pozicija</th><th>Kas nutiko</th><th style="text-align:right">Nuostolis</th><th style="text-align:right">% nuo viso</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MU 17JUL26 620C</strong></td>
+          <td>Naked call. MU šovė nuo $44 iki $124 per 10 dienų</td>
+          <td class="num red">-$7,953</td>
+          <td class="num red">65%</td>
+        </tr>
+        <tr>
+          <td>DUOL 18JUN26 140P</td>
+          <td>Short put, DUOL nukrito, pirkt atgal brangiau</td>
+          <td class="num red">-$1,661</td>
+          <td class="num" style="color:var(--text-dim)">14%</td>
+        </tr>
+        <tr>
+          <td>AMZN 18DEC26 280C</td>
+          <td>Short call roll su nuostoliu</td>
+          <td class="num red">-$1,422</td>
+          <td class="num" style="color:var(--text-dim)">12%</td>
+        </tr>
+        <tr>
+          <td>PYPL 18JUN26 55P ×4</td>
+          <td>Short put roll → DEC 52.5P</td>
+          <td class="num red">-$1,051</td>
+          <td class="num" style="color:var(--text-dim)">9%</td>
+        </tr>
+        <tr>
+          <td>PYPL 18JUN26 55C</td>
+          <td>Short call roll → NOV 60C</td>
+          <td class="num red">-$79</td>
+          <td class="num" style="color:var(--text-dim)">&lt;1%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lesson-box" style="margin-top:24px">
+    <div class="big-number">-$7,953</div>
+    <p style="font-size:18px; font-weight:700; color:#fca5a5; margin-bottom:12px;">1 sandoris sunaikino 2 mėnesių premium'ą</p>
+    <p>MU (Micron) naked call parduotas @ $44.19, pirktas atgal @ $123.70 po 10 dienų. 53 pelningi sandoriai uždirbo $14,833 — vienas blogas suėdė $7,953.</p>
+  </div>
+</section>
+
+<!-- ROLLS -->
+<section>
+  <h2><span class="num">05</span> Rollai</h2>
+  <p style="color:var(--text-muted); margin-bottom:24px;">Rollas = vienu metu uždarai seną poziciją ir atidari naują. Realybėje tai vienas sandoris, bet IBKR rodo kaip du atskirus — nuostolį ir naują premiją.</p>
+
+  <div class="card blue-accent">
+    <h3 style="color:var(--blue)">PYPL rollas · Gegužės 1 d.</h3>
+
+    <div style="margin-bottom:16px">
+      <div style="font-weight:700; margin-bottom:8px;">Put pusė:</div>
+      <div class="flow">
+        <div class="flow-step">
+          <div style="color:var(--red); font-weight:600; font-size:12px;">UŽDARĖ</div>
+          <div>4× JUN 55 Put @ $5.92</div>
+          <div style="color:var(--red); font-weight:700;">-$2,368</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div style="color:var(--green); font-weight:600; font-size:12px;">ATIDARĖ</div>
+          <div>4× DEC 52.5 Put @ $7.24</div>
+          <div style="color:var(--green); font-weight:700;">+$2,896</div>
+        </div>
+        <div class="flow-arrow">=</div>
+        <div class="flow-step" style="background:var(--green-bg); border-color:var(--green-soft)">
+          <div style="color:var(--green); font-weight:800; font-size:16px;">+$528</div>
+          <div style="color:var(--green); font-size:12px;">net credit</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:700; margin-bottom:8px;">Call pusė:</div>
+      <div class="flow">
+        <div class="flow-step">
+          <div style="color:var(--red); font-weight:600; font-size:12px;">UŽDARĖ</div>
+          <div>1× JUN 55 Call @ $1.66</div>
+          <div style="color:var(--red); font-weight:700;">-$166</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div style="color:var(--green); font-weight:600; font-size:12px;">ATIDARĖ</div>
+          <div>1× NOV 60 Call @ $3.36</div>
+          <div style="color:var(--green); font-weight:700;">+$336</div>
+        </div>
+        <div class="flow-arrow">=</div>
+        <div class="flow-step" style="background:var(--green-bg); border-color:var(--green-soft)">
+          <div style="color:var(--green); font-weight:800; font-size:16px;">+$170</div>
+          <div style="color:var(--green); font-size:12px;">net credit</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div><span style="color:var(--text-muted)">Bendras net credit:</span> <strong class="green">+$698</strong></div>
+      <div><span style="color:var(--text-muted)">Strike pokytis:</span> <strong>55→52.5 (put)</strong> / <strong>55→60 (call)</strong></div>
+      <div><span style="color:var(--text-muted)">Laikas:</span> <strong>JUN → DEC/NOV</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSIGNMENTS -->
+<section>
+  <h2><span class="num">06</span> Assignment'ai</h2>
+  <p style="color:var(--text-muted); margin-bottom:24px;">
+    Kai opcija assignuojama, IBKR rodo opcionų realized = $0. Premija "pasislėpia" stock cost basis'e. Bet realybėje premija uždirbta — opcija uždaryta.
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <h3>Call assigns <span style="color:var(--text-dim); font-weight:400;">(parduotos akcijos)</span></h3>
+      <div class="card">
+        <table>
+          <thead><tr><th>Pozicija</th><th style="text-align:right">Premija</th><th style="text-align:right">Stock P/L</th><th style="text-align:right">Viso</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>TSLL 12C ×2 <span class="tag assign">ASSIGN</span></td>
+              <td class="num">$174</td>
+              <td class="num">$350</td>
+              <td class="num green" style="font-weight:800">+$524</td>
+            </tr>
+            <tr>
+              <td>ZETA 19.5C <span class="tag assign">ASSIGN</span></td>
+              <td class="num">$52</td>
+              <td class="num">$370</td>
+              <td class="num green" style="font-weight:800">+$422</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Put assigns <span style="color:var(--text-dim); font-weight:400;">(nupirktos akcijos)</span></h3>
+      <div class="card">
+        <table>
+          <thead><tr><th>Pozicija</th><th style="text-align:right">Premija</th><th style="text-align:right">Eff. cost</th></tr></thead>
+          <tbody>
+            <tr><td>SOFI 19P ×5</td><td class="num green">+$537</td><td class="num">$17.93</td></tr>
+            <tr><td>IREN 57P</td><td class="num green">+$206</td><td class="num">$54.94</td></tr>
+            <tr><td>PYPL 50P</td><td class="num green">+$199</td><td class="num">$48.01</td></tr>
+            <tr><td>SOFI 17P</td><td class="num green">+$139</td><td class="num">$15.61</td></tr>
+            <tr><td>RKT 15P</td><td class="num green">+$99</td><td class="num">$14.01</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gold-accent" style="text-align:center; margin-top:8px;">
+    <div style="color:var(--text-muted); font-size:13px;">Viso assignment premijų (IBKR nerodo kaip realized)</div>
+    <div class="big-number gold" style="font-size:32px; margin-top:4px;">+$1,408</div>
+  </div>
+</section>
+
+<!-- NEW PREMIUM -->
+<section>
+  <h2><span class="num">07</span> Naujos premijos</h2>
+  <div class="card gold-accent">
+    <div class="big-number gold">$12,598</div>
+    <div style="color:var(--text-muted); margin-bottom:16px;">20 naujų short pozicijų atidaryta gegužę (dar atviros, IBKR + F24)</div>
+    <table>
+      <thead><tr><th>Pozicija</th><th>Expiry</th><th style="text-align:right">Premija</th></tr></thead>
+      <tbody>
+        <tr><td>DUOL 20NOV26 135P</td><td>NOV 26</td><td class="num gold">$3,962</td></tr>
+        <tr><td>CLSK 18DEC26 10P ×8</td><td>DEC 26</td><td class="num gold">$1,480</td></tr>
+        <tr><td>IREN 18DEC26 40P ×2</td><td>DEC 26</td><td class="num gold">$1,371</td></tr>
+        <tr><td>NBIS 18DEC26 70P ×2</td><td>DEC 26</td><td class="num gold">$1,040</td></tr>
+        <tr><td>CRWV 15JAN27 70P</td><td>JAN 27</td><td class="num gold">$945</td></tr>
+        <tr><td>NOW 18DEC26 90P</td><td>DEC 26</td><td class="num gold">$806</td></tr>
+        <tr><td>DUOL 21AUG26 140C</td><td>AUG 26</td><td class="num gold">$630</td></tr>
+        <tr><td>NOK 21AUG26 15P ×2</td><td>AUG 26</td><td class="num gold">$404</td></tr>
+        <tr><td>FIG 18JUN26 21P ×3</td><td>JUN 26</td><td class="num gold">$330</td></tr>
+        <tr><td>RKLB 15JAN27 40P</td><td>JAN 27</td><td class="num gold">$330</td></tr>
+        <tr><td>SOFI 21AUG26 15P ×2</td><td>AUG 26</td><td class="num gold">$328</td></tr>
+        <tr><td>IREN 12JUN26 58C</td><td>JUN 26</td><td class="num gold">$205</td></tr>
+        <tr><td>TSLL 26JUN26 17C</td><td>JUN 26</td><td class="num gold">$145</td></tr>
+        <tr><td>SOFI 18JUN26 17P ×2</td><td>JUN 26</td><td class="num gold">$114</td></tr>
+        <tr><td>RKT 12JUN26 13P ×2</td><td>JUN 26</td><td class="num gold">$108</td></tr>
+        <tr><td>RKT 18JUN26 15C</td><td>JUN 26</td><td class="num gold">$66</td></tr>
+        <tr><td>TSLL 12JUN26 14P</td><td>JUN 26</td><td class="num gold">$63</td></tr>
+        <tr><td>TSLL 05JUN26 17.5C</td><td>JUN 26</td><td class="num gold">$47</td></tr>
+        <tr style="color:var(--text-muted)"><td colspan="3" style="font-size:11px; letter-spacing:1px; text-transform:uppercase; padding-top:16px;">Freedom24</td></tr>
+        <tr><td>CLSK 02JUL26 20C <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td>JUL 26</td><td class="num gold">$158</td></tr>
+        <tr><td>PATH 17JUL26 15C <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td>JUL 26</td><td class="num gold">$66</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FULL SUMMARY -->
+<section>
+  <h2><span class="num">08</span> Suvestinė</h2>
+  <div class="card" style="padding:32px;">
+    <div class="summary-row">
+      <span>Premijų pelnas — IBKR (39 short uždarytos)</span>
+      <span class="green" style="font-weight:700;">+$6,385</span>
+    </div>
+    <div class="summary-row">
+      <span>Premijų pelnas — F24 (3 short uždarytos)</span>
+      <span class="green" style="font-weight:700;">+$102</span>
+    </div>
+    <div class="summary-row">
+      <span>Call assignment premijos (2 poz.)</span>
+      <span class="green" style="font-weight:700;">+$226</span>
+    </div>
+    <div class="summary-row">
+      <span>Put assignment premijos (5 poz.)</span>
+      <span class="green" style="font-weight:700;">+$1,181</span>
+    </div>
+    <div class="summary-row">
+      <span>Long opcijos (AMZN, NOW, NFLX)</span>
+      <span class="green" style="font-weight:700;">+$2,166</span>
+    </div>
+    <div class="summary-row">
+      <span>Akcijų pardavimai — IBKR (AMD, INTC, TSLL, ZETA)</span>
+      <span class="green" style="font-weight:700;">+$4,875</span>
+    </div>
+    <div class="summary-row">
+      <span>Akcijų pardavimai — F24 (MAIN)</span>
+      <span class="green" style="font-weight:700;">+$13.59</span>
+    </div>
+    <div class="divider" style="margin:12px 0;"></div>
+    <div class="summary-row">
+      <span>Opcionų nuostoliai (5 poz.)</span>
+      <span class="red" style="font-weight:700;">-$12,165</span>
+    </div>
+    <div class="summary-row">
+      <span>Akcijų nuostoliai</span>
+      <span style="color:var(--text-dim)">$0</span>
+    </div>
+    <div class="summary-row total">
+      <span>NET REALIZUOTAS GEGUŽĘ</span>
+      <span class="green">+$2,783.40 USD</span>
+    </div>
+    <div class="summary-row" style="border-bottom:none; padding-bottom:0;">
+      <span style="color:var(--text-dim)"></span>
+      <span style="color:var(--text-muted); font-size:14px;">~€2,387 EUR</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:16px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:32px; font-weight:900; color:var(--green);">92%</div>
+      <div style="font-size:13px; color:var(--text-muted);">Win rate</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:32px; font-weight:900;">62</div>
+      <div style="font-size:13px; color:var(--text-muted);">Sandorių iš viso</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:32px; font-weight:900; color:var(--gold);">$12,598</div>
+      <div style="font-size:13px; color:var(--text-muted);">Naujų premijų laukia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL TRADES -->
+<section>
+  <h2><span class="num">09</span> Visi sandoriai</h2>
+
+  <h3>Premijų pelnas — 39 uždarytos pozicijos</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th>#</th><th>Pozicija</th><th style="text-align:right">Pelnas</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>MU 17JUL26 400P</td><td class="num green">+$573</td></tr>
+        <tr><td>2</td><td>MU 18JUN26 360P</td><td class="num green">+$463</td></tr>
+        <tr><td>3</td><td>HOOD 29MAY26 80P</td><td class="num green">+$416</td></tr>
+        <tr><td>4</td><td>IREN 12JUN26 46P</td><td class="num green">+$350</td></tr>
+        <tr><td>5</td><td>NOW 18DEC26 65P</td><td class="num green">+$320</td></tr>
+        <tr><td>6</td><td>DUOL 18JUN26 140C</td><td class="num green">+$269</td></tr>
+        <tr><td>7</td><td>CRWV 22MAY26 90P</td><td class="num green">+$268</td></tr>
+        <tr><td>8</td><td>FIG 18JUN26 17.5P</td><td class="num green">+$231</td></tr>
+        <tr><td>9</td><td>FIG 08MAY26 19P</td><td class="num green">+$216</td></tr>
+        <tr><td>10</td><td>CRWV 12JUN26 90P</td><td class="num green">+$201</td></tr>
+        <tr><td>11</td><td>ENPH 15MAY26 35P</td><td class="num green">+$200</td></tr>
+        <tr><td>12</td><td>TSLL 18JUN26 18P</td><td class="num green">+$198</td></tr>
+        <tr><td>13</td><td>IREN 08MAY26 40.5P</td><td class="num green">+$188</td></tr>
+        <tr><td>14</td><td>NVO 18JUN26 35P</td><td class="num green">+$180</td></tr>
+        <tr><td>15</td><td>PYPL 20NOV26 60C</td><td class="num green">+$179</td></tr>
+        <tr><td>16</td><td>ZETA 22MAY26 16P</td><td class="num green">+$174</td></tr>
+        <tr><td>17</td><td>NOW 21AUG26 75P</td><td class="num green">+$170</td></tr>
+        <tr><td>18</td><td>NOW 21AUG26 70P</td><td class="num green">+$152</td></tr>
+        <tr><td>19</td><td>SOFI 12JUN26 15.5P</td><td class="num green">+$144</td></tr>
+        <tr><td>20</td><td>RKLB 15JAN27 30P</td><td class="num green">+$136</td></tr>
+        <tr><td>21</td><td>GMEU 18JUN26 12C</td><td class="num green">+$125</td></tr>
+        <tr><td>22</td><td>CONL 29MAY26 7.5P</td><td class="num green">+$117</td></tr>
+        <tr><td>23</td><td>RKLB 15JAN27 35P</td><td class="num green">+$116</td></tr>
+        <tr><td>24</td><td>RKLB 15JAN27 25P</td><td class="num green">+$113</td></tr>
+        <tr><td>25</td><td>GMEU 18JUN26 14C</td><td class="num green">+$105</td></tr>
+        <tr><td>26</td><td>ZETA 12JUN26 16P</td><td class="num green">+$100</td></tr>
+        <tr><td>27</td><td>SOFI 22MAY26 15.5P</td><td class="num green">+$96</td></tr>
+        <tr><td>28</td><td>CIFR 22MAY26 18P</td><td class="num green">+$82</td></tr>
+        <tr><td>29</td><td>GMEU 18JUN26 16C</td><td class="num green">+$79</td></tr>
+        <tr><td>30</td><td>TSLL 08MAY26 12P</td><td class="num green">+$75</td></tr>
+        <tr><td>31</td><td>PATH 18JUN26 10P</td><td class="num green">+$69</td></tr>
+        <tr><td>32</td><td>TSLL 12JUN26 20C</td><td class="num green">+$67</td></tr>
+        <tr><td>33</td><td>GME 01MAY26 26C</td><td class="num green">+$53</td></tr>
+        <tr><td>34</td><td>SBET 15JAN27 20C</td><td class="num green">+$43</td></tr>
+        <tr><td>35</td><td>TSLL 18JUN26 21C</td><td class="num green">+$34</td></tr>
+        <tr><td>36</td><td>ZETA 08MAY26 18.5C</td><td class="num green">+$31</td></tr>
+        <tr><td>37</td><td>SBET 15MAY26 8C</td><td class="num green">+$22</td></tr>
+        <tr><td>38</td><td>BITO 15JAN27 17C</td><td class="num green">+$16</td></tr>
+        <tr><td>39</td><td>BITO 18SEP26 14C</td><td class="num green">+$13</td></tr>
+        <tr style="color:var(--text-muted)"><td colspan="3" style="font-size:11px; letter-spacing:1px; text-transform:uppercase; padding-top:16px;">Freedom24</td></tr>
+        <tr><td>40</td><td>GTN 17JUL26 7.5C ×2 <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td class="num green">+$42</td></tr>
+        <tr><td>41</td><td>CLSK 22MAY26 15C <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td class="num green">+$38</td></tr>
+        <tr><td>42</td><td>LAES 18JUN26 6C <span style="font-size:10px; color:var(--text-dim)">F24</span></td><td class="num green">+$22</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Assignment premijos — 7 pozicijos</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th>Pozicija</th><th>Tipas</th><th style="text-align:right">Premija</th><th style="text-align:right">Eff. cost / Stock P/L</th></tr></thead>
+      <tbody>
+        <tr><td>SOFI 01MAY26 19P ×5</td><td><span class="tag assign">PUT ASSIGN</span></td><td class="num green">+$537</td><td class="num">$17.93/sh</td></tr>
+        <tr><td>IREN 15MAY26 57P</td><td><span class="tag assign">PUT ASSIGN</span></td><td class="num green">+$206</td><td class="num">$54.94/sh</td></tr>
+        <tr><td>PYPL 15MAY26 50P</td><td><span class="tag assign">PUT ASSIGN</span></td><td class="num green">+$199</td><td class="num">$48.01/sh</td></tr>
+        <tr><td>TSLL 08MAY26 12C ×2</td><td><span class="tag assign">CALL ASSIGN</span></td><td class="num green">+$174</td><td class="num">stock +$350</td></tr>
+        <tr><td>SOFI 15MAY26 17P</td><td><span class="tag assign">PUT ASSIGN</span></td><td class="num green">+$139</td><td class="num">$15.61/sh</td></tr>
+        <tr><td>RKT 15MAY26 15P</td><td><span class="tag assign">PUT ASSIGN</span></td><td class="num green">+$99</td><td class="num">$14.01/sh</td></tr>
+        <tr><td>ZETA 29MAY26 19.5C</td><td><span class="tag assign">CALL ASSIGN</span></td><td class="num green">+$52</td><td class="num">stock +$370</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<div class="footer">
+  Duomenys: Interactive Brokers (U15589321) + Freedom24 · Periodas: 2026-05-01 — 2026-05-29<br>
+  Visi skaičiai po komisinių (net). Valiuta: USD, konvertuota į EUR @ 0.8576
+</div>
+
+</body>
+</html>
